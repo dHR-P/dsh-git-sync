@@ -7,8 +7,8 @@
 
 | 工作区类型 | 例子 | 同步方向 | 同步内容 |
 |---|---|---|---|
-| 本机强依赖（IAR 编译等） | <WORKSPACE_B> | 单向（本机 push，他机查看） | 仅对话（`mode: conversations`） |
-| 纯开发（插件/预设生产） | <WORKSPACE_A> | 双向续接 | 全部文件（`mode: all`） |
+| 本机强依赖（IAR 编译等） | `<WORKSPACE_B>` | 单向（本机 push，他机查看） | 仅对话（`mode: conversations`） |
+| 纯开发（插件/预设生产） | `<WORKSPACE_A>` | 双向续接 | 全部文件（`mode: all`） |
 
 核心事实（已从 DSH rc.6 源码验证）：
 - 一个会话 = `~/.dsh/sessions/<projectKey(cwd)>/session-<uuid>/session.jsonl.zstd`（zstd 多帧）
@@ -37,7 +37,7 @@ dsh-git-sync/
 bind:
   centralRepo: ""        # 例 git@github.com:<ACCOUNT>/dsh-dotfiles.git
   centralBranch: main
-# 每个工作区（key = 工作区绝对路径；跨设备续接要求路径一致）
+# 每个工作区（key = 工作区绝对路径；跨设备由逻辑名 `name` 关联镜像目录）
 workspaces:
   "<WORKSPACE_A_ABS_PATH>":
     enabled: true
@@ -159,7 +159,7 @@ function projectKey(cwd) {
 ┌─ Git 同步 ────────────────────────────┐
 │ 绑定中央仓库: [URL] [分支] (阶段3)      │
 │ 工作区                    状态    模式 │
-│ <WORKSPACE_A>    ✓同步    [全部文件▼] │
+│ <WORKSPACE_A>     ✓同步    [全部文件▼] │
 │   [推送] [拉取] [状态]                │
 │ <WORKSPACE_B>     ⚠远程新  [仅对话▼]   │
 │   [推送] [拉取] [状态]                │
