@@ -1,0 +1,7 @@
+# dsh-git-sync bundle patch: inserts the plugin row into the web profile
+# roster. The node half (exports ".") runs in the host process (git sync
+# routes), and the dsh.client declaration in package.json makes the browser
+# half (exports "./client") load in the web GUI.
+- insert:
+    - id: dsh-git-sync
+      name: 'dsh-git-sync'
