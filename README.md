@@ -47,3 +47,12 @@ dsh plugin --profile web add "github:dHR-P/dsh-git-sync"
 ## 设计
 
 详见 [docs/design.md](docs/design.md)。
+
+---
+
+## 收录信息 / Listing
+
+- 安装：`dsh plugin --profile web add github:dHR-P/dsh-git-sync`
+- 支持的 profile：web
+- 许可证：MIT（见 LICENSE）
+- 兼容性：按 DSH 官方插件规范构建（package.json 声明 `dsh.bundle.patch`）；peerDependencies 钉定 `^0.1.0-rc.6`——在 0.1.0-rc.6 上开发验证，当前随 0.1.1-rc.2 实例正常运行；不承诺其他版本线，升级前请先在隔离环境验证。
